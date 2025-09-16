@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct TarjetaVISA: View {
+    @State var pressed: Bool = false
     var color: Color = .blue
     var institucion: String = "MercadoPago"
     var logo: String = "mp"
@@ -56,10 +57,16 @@ struct TarjetaVISA: View {
                     }.padding(.bottom, 20)
                     
                     HStack{
-                        Image(systemName: "lock")
-                            .foregroundStyle(Color.white)
-                            .font(.system(size: 18, weight: .semibold))
-                            .padding([.leading, .trailing], 10)
+                        Button(action: {
+                            withAnimation(){
+                                self.pressed.toggle()
+                            }
+                        }){
+                            Image(systemName: "lock")
+                                .foregroundStyle(Color.white)
+                                .font(.system(size: 18, weight: .semibold))
+                                .padding([.leading, .trailing], 10)
+                        }
                         Text("Bloquear")
                             .foregroundStyle(.white)
                         Spacer()
@@ -75,7 +82,8 @@ struct TarjetaVISA: View {
                     }
                 }.padding()
                 
-            }.frame(width: 400)
+            }.rotationEffect(pressed ? .degrees(180) : .degrees(0))
+            .frame(width: 400)
     }
 }
 
